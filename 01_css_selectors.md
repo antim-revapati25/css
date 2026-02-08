@@ -1,3 +1,126 @@
+# CSS Specificity – Rich Visual Flow (Easy to Remember)
+
+This single Markdown file explains **CSS specificity** using a **rich visual flow diagram** that works perfectly in **GitHub README.md**. It focuses on the key confusion: **pseudo-classes (`:focus`) do NOT have higher priority**.
+
+---
+
+## 🧠 One-Line Truth
+
+> **CSS does not care about states like `:focus`. It only counts selector specificity.**
+
+---
+
+## 🎨 Rich Visual Specificity Flow (Lowest ➜ Highest)
+
+```
+┌───────────────────────────────────────────┐
+│                ELEMENTS                  │
+│        div  p  input  span               │
+│              (0-0-0-1)                  │
+└───────────────────────▲───────────────────┘
+                        │
+┌───────────────────────┴───────────────────┐
+│     CLASSES / PSEUDO-CLASSES / ATTRIBUTES │
+│   .box  .four  :focus  :hover  [type]    │
+│              (0-0-1-0) each              │
+└───────────────────────▲───────────────────┘
+                        │
+┌───────────────────────┴───────────────────┐
+│                   IDs                    │
+│            #login  #header               │
+│              (0-1-0-0)                  │
+└───────────────────────▲───────────────────┘
+                        │
+┌───────────────────────┴───────────────────┐
+│               INLINE STYLES               │
+│      style="border: 5px solid red"      │
+│              (1-0-0-0)                  │
+└───────────────────────▲───────────────────┘
+                        │
+┌───────────────────────┴───────────────────┐
+│               !IMPORTANT                  │
+│          border: red !important           │
+│            (breaks all rules)             │
+└───────────────────────────────────────────┘
+```
+
+---
+
+## 🎯 Where `:focus` Actually Lives
+
+```
+:focus
+   ↓
+Same level as .class and [attribute]
+NOT above them
+```
+
+This is the **core reason** your focus style didn’t apply inside `.four`.
+
+---
+
+## 🔍 Your Real Example (Mapped Visually)
+
+### Focus selector
+
+```css
+input:focus
+```
+
+```
+Elements      → 1 (input)
+Pseudo-class  → 1 (:focus)
+Total         → 0-0-1-1
+```
+
+---
+
+### Parent-specific selector
+
+```css
+.four input[type="text"]
+```
+
+```
+Classes       → 1 (.four)
+Attributes    → 1 ([type])
+Elements      → 1 (input)
+Total         → 0-0-2-1  ✅ WINS
+```
+
+➡ Even during focus, **the more specific selector wins**.
+
+---
+
+## ✅ Correct Way to Write Focus Styles
+
+```css
+.four input[type="text"]:focus {
+  border: 5px solid red;
+}
+```
+
+This works because:
+
+* It matches the **same element**
+* It has **higher specificity**
+
+---
+
+## 🧠 Memory Hook (Never Forget)
+
+> **ID beats class, class beats element — and `:focus` is just a class.**
+
+---
+
+## 🎤 Interview-Perfect Line
+
+> "Pseudo-classes don’t have special priority; they follow normal CSS specificity rules."
+
+---
+
+
+
 # CSS Descendant Selector (`.two p`) – Visual Guide
 
 ---
